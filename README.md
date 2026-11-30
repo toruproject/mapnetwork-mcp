@@ -12,10 +12,11 @@ Since MapNetwork is built for Japan, a Japanese version of this README is also a
 
 - Generate a map from a place name or a list of markers
 - Overlay a walking / driving route between two places
-- 11 color themes (white, darkBlue, darkGreen, popArt, lightBlue, lightGreen, beige, magenta, gray, black, brown)
+- 9 drawing styles (kirie / paper-cut, textile, tegaki / hand-drawn, watercolor, ukiyoe, stainedglass, blueprint, neon, sumie / ink wash), each with its own default colors
+- 10 color themes (darkBlue, darkGreen, popArt, lightGreen, beige, white, gray, brown, monochrome, macaron)
 - PNG or SVG output, saved to your Downloads folder
 - Slow-to-generate maps are handled automatically — `generate_*` tools poll internally, and `download_map` can pick up a job later if needed
-- Re-download a previously generated map in a different theme or format without regenerating
+- Re-download a previously generated map in a different style, theme or format without regenerating
 - Open any generated map in the MapNetwork web editor for manual customization
 - View any generated map in 3D — each result includes a link that draws a 3D rendering of the map in your own desktop browser and shows it as an image (not available on mobile devices)
 
@@ -25,21 +26,23 @@ Since MapNetwork is built for Japan, a Japanese version of this README is also a
 
 The map it generated, saved to your Downloads folder:
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-download.png" width="600" alt="Map of the public bathhouses of Kinosaki Onsen">
+<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie.png" width="600" alt="Map of the public bathhouses of Kinosaki Onsen">
 
 The result also includes three links. Open them in a browser to get more out of the same map — no need to regenerate.
 
-**Download link** — change the color theme by editing the link's `colorSet` parameter (here `&colorSet=black`):
+**Download link** — add parameters to the link to change the drawing style (e.g. `&drawingStyle=ukiyoe`) or the color theme (e.g. `&colorSet=darkBlue`):
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-black.png" width="600" alt="The same map in the black color theme">
+<table>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie.png" width="190" alt="kirie"><br>kirie</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-textile.png" width="190" alt="textile"><br>textile</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-tegaki.png" width="190" alt="tegaki"><br>tegaki</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-watercolor.png" width="190" alt="watercolor"><br>watercolor</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-ukiyoe.png" width="190" alt="ukiyoe"><br>ukiyoe</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-stainedglass.png" width="190" alt="stainedglass"><br>stainedglass</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-blueprint.png" width="190" alt="blueprint"><br>blueprint</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-neon.png" width="190" alt="neon"><br>neon</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-sumie.png" width="190" alt="sumie"><br>sumie</td></tr>
+</table>
 
 **View 3D link** — a 3D rendering of the map, drawn in your desktop browser and shown as an image:
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-view3d.png" width="600" alt="3D rendering of the map">
+<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie-3d.png" width="600" alt="3D rendering of the map">
 
-**Open in editor link** — customize the map by hand in the MapNetwork web editor (here: buildings hidden, patchwork turned on, and the popArt color theme applied):
-
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-popArt.png" width="600" alt="The map customized in the web editor">
+**Open in editor link** — customize the map by hand in the MapNetwork web editor (change the drawing style and colors, show or hide buildings, edit the markers, and more).
 
 ## Installation
 

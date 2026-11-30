@@ -16,15 +16,6 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field
 
 BASE_URL = os.environ.get("MAPNETWORK_BASE_URL", "https://mapnetwork.app")
-# 結果のリンクのカラーセット(&colorSet=...)。generate_*はカラーセットを指定できない(MCPのホストが色を指定できるほど正確に
-# 扱えないため)ので、リンクごとの決まった色を付ける。バックエンドの/statusが同じ色を付けて返す場合(新しいバージョン)は
-# そのまま使い、色の無いリンクや、3Dのリンクを返さない古いバージョンでは、ここで補う
-LINK_COLOR_SETS = {"download": "lightGreen", "editor": "lightGreen", "view3d": "lightGreen"}
-
-
-def _with_default_color(url: str, link: str) -> str:
-    """リンクに&colorSet=...が無ければ、リンクごとの決まった色を加える。"""
-    return url if "colorSet=" in url else f"{url}&colorSet={LINK_COLOR_SETS[link]}"
 
 POLL_INTERVAL_SEC = 10.0
 MAX_WAIT_SEC = 600
@@ -83,10 +74,16 @@ mcp = FastMCP(
         "## Important: re-download without regenerating\n"
         "After generating a map, the tool returns a `dataKey`. "
         "You can call `redownload_map` with that `dataKey` to get the same map in a different "
-        "color theme or format (png/svg) — **no regeneration needed**. "
-        "Use this when the user asks to change only the appearance after already generating the map. "
-        "MapNetwork supports 11 color themes (white, darkBlue, darkGreen, popArt, lightBlue, "
-        "lightGreen, beige, magenta, gray, black, brown).\n\n"
+        "drawing style, color theme or format (png/svg) — **no regeneration needed**. "
+        "Use this when the user asks to change only the appearance after already generating the map.\n"
+        "- `drawing_style` (the look of the drawing): kirie (default, paper-cut) | textile | tegaki (hand-drawn) | "
+        "watercolor | ukiyoe | stainedglass | blueprint | neon | sumie (ink wash). "
+        "Each style comes with its own default color theme, so set `color_set` only when the user asks for a specific color.\n"
+        "- `color_set` (colors): 10 color themes (darkBlue, darkGreen, popArt, lightGreen, beige, "
+        "white, gray, brown, monochrome, macaron). The drawing styles' own color themes "
+        "(watercolor, ukiyoe, stainedglass, blueprint, neon, sumie) are also accepted.\n"
+        "The result's Download / Open in editor / View 3D links also accept `&drawingStyle=...` and `&colorSet=...` "
+        "added to the URL (the links carry no color of their own, so the style's default colors are used).\n\n"
         "## Sharing the generated map\n"
         "Every successful result includes a Download link, an 'Open in editor' link, and a View 3D link "
         "(a 3D rendering of the map, drawn in the user's own desktop browser and shown as an image after a few seconds — "
@@ -115,8 +112,10 @@ def _make_filename(label: str, format: str) -> Path:
 
 
 async def _download(client: httpx.AsyncClient, data_key: str, format: str,
-                    color_set: str | None) -> bytes:
+                    drawing_style: str | None = None, color_set: str | None = None) -> bytes:
     params: dict = {"dataKey": data_key, "format": format}
+    if drawing_style is not None:
+        params["drawingStyle"] = drawing_style
     if color_set is not None:
         params["colorSet"] = color_set
     resp = await client.get(f"{BASE_URL}/download", params=params, timeout=60)
@@ -162,11 +161,10 @@ async def _poll_with_budget(
 
 def _build_success_result(image_bytes: bytes, out_path: Path, data_key: str, status_json: dict) -> list:
     out_path.write_bytes(image_bytes)
-    download_url = _with_default_color(status_json["downloadUrl"], "download")
-    editor_url = _with_default_color(status_json["editorUrl"], "editor")
+    download_url = status_json["downloadUrl"]
+    editor_url = status_json["editorUrl"]
     # 3D地図の画像を利用者のブラウザで作って表示するページ。古いバックエンド(view3dUrlを返さない)では、自前で組み立てる
-    view3d_url = _with_default_color(
-        status_json.get("view3dUrl") or f"{BASE_URL}/view3d?dataKey={data_key}", "view3d")
+    view3d_url = status_json.get("view3dUrl") or f"{BASE_URL}/view3d?dataKey={data_key}"
     view3d_line = f"View 3D (a 3D rendering of this map, drawn in the user's own desktop browser and shown as an image after a few seconds; for the user to open — not for you to fetch; not available on mobile devices): {view3d_url}\n\n"
     return [
         Image(data=image_bytes, format="png"),
@@ -177,7 +175,7 @@ def _build_success_result(image_bytes: bytes, out_path: Path, data_key: str, sta
             f"Open in editor: {editor_url}\n\n"
             f"{view3d_line}"
             f"Tip: call redownload_map(data_key='{data_key}', ...) to get this map "
-            f"in a different color theme or format (svg/png) without regenerating."
+            f"in a different drawing style, color theme or format (svg/png) without regenerating."
         ),
     ]
 
@@ -211,7 +209,7 @@ async def _generate_map_common(body: dict, ctx: Context | None, label: str | Non
     明示していればbody["name"]としてバックエンドへ渡り、そのままconfigDict.nameになる。
     省略時はバックエンド側がplace/markers/routeから同じ表示名を自動で導出する。labelは
     /statusにnameが含まれない場合(古いバックエンド等)だけのフォールバックとして使う。
-    常にformat="png"・デフォルトcolor_setでダウンロードする(別の見た目が欲しければ
+    常にformat="png"・既定の描き方・色でダウンロードする(別の見た目が欲しければ
     redownload_mapで取り直す)。"""
     async with httpx.AsyncClient() as client:
         # 1. Enqueue
@@ -239,7 +237,7 @@ async def _generate_map_common(body: dict, ctx: Context | None, label: str | Non
             return _still_in_progress_result(data_key)
 
         # 3. Download(downloadUrl/editorUrlは/statusレスポンスに既に含まれている)
-        image_bytes = await _download(client, data_key, "png", None)
+        image_bytes = await _download(client, data_key, "png")
 
     filename_base = status_json.get("name") or label or data_key
     return _build_success_result(image_bytes, _make_filename(filename_base, "png"), data_key, status_json)
@@ -369,7 +367,7 @@ async def download_map(
         if status != "ready":
             return _still_in_progress_result(data_key)
 
-        image_bytes = await _download(client, data_key, "png", None)
+        image_bytes = await _download(client, data_key, "png")
 
     filename_base = status_json.get("name") or data_key
     return _build_success_result(image_bytes, _make_filename(filename_base, "png"), data_key, status_json)
@@ -379,21 +377,26 @@ async def download_map(
 # Tool: redownload_map
 # ---------------------------------------------------------------------------
 
-@mcp.tool(annotations=ToolAnnotations(title="Re-download a map in another theme or format", readOnlyHint=False, destructiveHint=False, openWorldHint=True))
+@mcp.tool(annotations=ToolAnnotations(title="Re-download a map in another style, theme or format", readOnlyHint=False, destructiveHint=False, openWorldHint=True))
 async def redownload_map(
     data_key: Annotated[str, Field(description="The dataKey returned by a previous generate_* call.")],
+    drawing_style: Annotated[
+        Literal["kirie", "textile", "tegaki", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie"] | None,
+        Field(description="Drawing style — see server instructions for the list. Each style has its own default color theme, "
+                          "which is used unless color_set is also given. Only set when explicitly requested."),
+    ] = None,
     color_set: Annotated[
         str | None,
         Field(description="Color theme — see server instructions for the list. Only set when explicitly requested."),
     ] = None,
     format: Annotated[Literal["png", "svg"], Field(description="'png' (raster) or 'svg' (vector).")] = "png",
 ) -> list:
-    """Re-download a prior map in a different color theme or format — instant, no regeneration.
+    """Re-download a prior map in a different drawing style, color theme or format — instant, no regeneration.
 
-    Example: redownload_map(data_key="20260618aBcDeFgHiJ", color_set="black")
+    Example: redownload_map(data_key="20260618aBcDeFgHiJ", drawing_style="ukiyoe")
     """
     async with httpx.AsyncClient() as client:
-        image_bytes = await _download(client, data_key, format, color_set)
+        image_bytes = await _download(client, data_key, format, drawing_style, color_set)
 
     out_path = _make_filename(data_key, format)
     out_path.write_bytes(image_bytes)
@@ -404,7 +407,7 @@ async def redownload_map(
     image_format = "svg+xml" if format == "svg" else format
     return [
         Image(data=image_bytes, format=image_format),
-        f"Map saved: {out_path}  (dataKey={data_key}, colorSet={color_set}, format={format})",
+        f"Map saved: {out_path}  (dataKey={data_key}, drawingStyle={drawing_style}, colorSet={color_set}, format={format})",
     ]
 
 

@@ -195,8 +195,8 @@
                   "properties": {
                     "text": {
                       "type": "string",
-                      "pattern": "^Map saved: .+ \\(dataKey=.+, colorSet=.*, format=(png|svg)\\)$",
-                      "description": "'Map saved: <path>  (dataKey=<dataKey>, colorSet=<color_set|None>, format=<png|svg>)'。generate_*系と異なりDownload/Open in editorのリンク案内は含まれない"
+                      "pattern": "^Map saved: .+ \\(dataKey=.+, drawingStyle=.*, colorSet=.*, format=(png|svg)\\)$",
+                      "description": "'Map saved: <path>  (dataKey=<dataKey>, drawingStyle=<drawing_style|None>, colorSet=<color_set|None>, format=<png|svg>)'。generate_*系と異なりDownload/Open in editorのリンク案内は含まれない"
                     }
                   }
                 }
@@ -210,9 +210,9 @@
       "notes": [
         "redownload_mapにはpendingパターンはない（既存dataKeyのデータを即座にダウンロードするだけで、生成ジョブのポーリングを行わない）。",
         "successのテキストにはDownload/Open in editorのリンク案内自体が含まれない。元のgenerate_*呼び出し結果に含まれていたリンクをそのまま使い回す想定。",
-        "color_setを指定しない場合、text内は'colorSet=None'という文字列になる（Pythonのf-stringでNoneがそのまま埋め込まれるため）。"
+        "drawing_style・color_setを指定しない場合、text内は'drawingStyle=None'・'colorSet=None'という文字列になる（Pythonのf-stringでNoneがそのまま埋め込まれるため）。"
       ],
-      "example_success_text": "Map saved: C:\\Users\\you\\Downloads\\map_20260618aBcDeFgHiJ_20260618_120500.svg  (dataKey=20260618aBcDeFgHiJ, colorSet=black, format=svg)",
+      "example_success_text": "Map saved: C:\\Users\\you\\Downloads\\map_20260618aBcDeFgHiJ_20260618_120500.svg  (dataKey=20260618aBcDeFgHiJ, drawingStyle=None, colorSet=darkBlue, format=svg)",
       "example_error_texts": [
         "Error executing tool redownload_map: Download failed (404): <backend error text>"
       ]

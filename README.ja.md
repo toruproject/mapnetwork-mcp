@@ -10,10 +10,11 @@
 
 - 場所の名前、または複数のマーカーから地図を作れます
 - 2つの場所の間の、徒歩・車のルートを重ねて描けます
-- 11 のカラーテーマ（white、darkBlue、darkGreen、popArt、lightBlue、lightGreen、beige、magenta、gray、black、brown）
+- 9 つの描き方（切り絵調 kirie・textile・手書き調 tegaki・watercolor・ukiyoe・stainedglass・blueprint・neon・水墨画調 sumie）。それぞれに、既定の色があります
+- 10 のカラーテーマ（darkBlue、darkGreen、popArt、lightGreen、beige、white、gray、brown、monochrome、macaron）
 - PNG または SVG で出力し、ダウンロードフォルダーに保存します
 - 作るのに時間がかかる地図も、自動で待ちます。`generate_*` のツールが中で完成を待ち、必要なら `download_map` で後から受け取れます
-- 一度作った地図を、作り直さずに、別のカラーテーマや形式で取り直せます
+- 一度作った地図を、作り直さずに、別の描き方・カラーテーマ・形式で取り直せます
 - 作った地図を、MapNetwork の Web エディターで開いて、手で編集できます
 - 作った地図を 3D で見られます。結果に付くリンクを開くと、お使いの PC のブラウザで 3D の地図を描き、画像として表示します（携帯端末では使えません）
 
@@ -23,21 +24,23 @@
 
 できた地図です。ダウンロードフォルダーに保存されます。
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-download.png" width="600" alt="城崎温泉の外湯の地図">
+<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie.png" width="600" alt="城崎温泉の外湯の地図">
 
 結果には、3つのリンクも付きます。ブラウザで開くと、作り直さずに、同じ地図をさらに活かせます。
 
-**Download のリンク** — リンクの `colorSet` を書き換えると、カラーテーマを変えられます（この例は `&colorSet=black`）。
+**Download のリンク** — リンクにパラメーターを書き足すと、描き方（`&drawingStyle=ukiyoe` など）や、カラーテーマ（例: `&colorSet=darkBlue`）を変えられます。
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-black.png" width="600" alt="同じ地図を black のカラーテーマにしたもの">
+<table>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie.png" width="190" alt="kirie"><br>kirie</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-textile.png" width="190" alt="textile"><br>textile</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-tegaki.png" width="190" alt="tegaki"><br>tegaki</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-watercolor.png" width="190" alt="watercolor"><br>watercolor</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-ukiyoe.png" width="190" alt="ukiyoe"><br>ukiyoe</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-stainedglass.png" width="190" alt="stainedglass"><br>stainedglass</td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-blueprint.png" width="190" alt="blueprint"><br>blueprint</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-neon.png" width="190" alt="neon"><br>neon</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-sumie.png" width="190" alt="sumie"><br>sumie</td></tr>
+</table>
 
 **View 3D のリンク** — お使いの PC のブラウザで 3D の地図を描き、画像として表示します。
 
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-view3d.png" width="600" alt="3D で描いた地図">
+<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie-3d.png" width="600" alt="3D で描いた地図">
 
-**Open in editor のリンク** — MapNetwork の Web エディターで、地図を手で編集できます（この例は、建物を消し、パッチワークをオンにし、popArt のカラーテーマにしたもの）。
-
-<img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-popArt.png" width="600" alt="Web エディターで編集した地図">
+**Open in editor のリンク** — MapNetwork の Web エディターで、地図を手で編集できます（描き方や色の変更、建物の表示・非表示、マーカーの編集など）。
 
 ## インストール
 
