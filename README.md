@@ -12,8 +12,8 @@ Since MapNetwork is built for Japan, a Japanese version of this README is also a
 
 - Generate a map from a place name or a list of markers
 - Overlay a walking / driving route between two places
-- 9 drawing styles (kirie / paper-cut, textile, tegaki / hand-drawn, watercolor, ukiyoe, stainedglass, blueprint, neon, sumie / ink wash), each with its own default colors
-- 10 color themes (darkBlue, darkGreen, popArt, lightGreen, beige, white, gray, brown, monochrome, macaron)
+- 10 drawing styles (kirie / paper-cut, textile, tegaki / hand-drawn, watercolor, ukiyoe, stainedglass, blueprint, neon, sumie / ink wash, popart / pop art), each with its own default colors
+- 9 color themes (darkBlue, darkGreen, brown, lightGreen, beige, gray, white, macaron, monochrome)
 - PNG or SVG output, saved to your Downloads folder
 - Slow-to-generate maps are handled automatically — `generate_*` tools poll internally, and `download_map` can pick up a job later if needed
 - Re-download a previously generated map in a different style, theme or format without regenerating

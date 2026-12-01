@@ -14,14 +14,14 @@
     },
     "ColorSet": {
       "type": "string",
-      "description": "カラーテーマ。10種類のほか、描き方専用のカラーテーマ(watercolor・ukiyoe・stainedglass・blueprint・neon・sumie)も受け付ける。指定しなければ、描き方の既定のカラーテーマ(kirie: lightGreen)",
-      "enum": ["darkBlue", "darkGreen", "popArt", "lightGreen", "beige", "white", "gray", "brown", "monochrome", "macaron", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie"],
+      "description": "カラーテーマ。9種類のほか、描き方専用のカラーテーマ(watercolor・ukiyoe・stainedglass・blueprint・neon・sumie・popArt)も受け付ける。指定しなければ、描き方の既定のカラーテーマ(kirie: lightGreen)",
+      "enum": ["darkBlue", "darkGreen", "brown", "lightGreen", "beige", "gray", "white", "macaron", "monochrome", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie", "popArt"],
       "default": "lightGreen"
     },
     "DrawingStyle": {
       "type": "string",
       "description": "描き方(絵の見た目)。各描き方に、既定のカラーテーマがある(color_setを指定しない時は、それが使われる)",
-      "enum": ["kirie", "textile", "tegaki", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie"],
+      "enum": ["kirie", "textile", "tegaki", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie", "popart"],
       "default": "kirie"
     },
     "Format": {

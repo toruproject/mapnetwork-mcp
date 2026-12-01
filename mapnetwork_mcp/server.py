@@ -77,11 +77,11 @@ mcp = FastMCP(
         "drawing style, color theme or format (png/svg) — **no regeneration needed**. "
         "Use this when the user asks to change only the appearance after already generating the map.\n"
         "- `drawing_style` (the look of the drawing): kirie (default, paper-cut) | textile | tegaki (hand-drawn) | "
-        "watercolor | ukiyoe | stainedglass | blueprint | neon | sumie (ink wash). "
+        "watercolor | ukiyoe | stainedglass | blueprint | neon | sumie (ink wash) | popart (pop art). "
         "Each style comes with its own default color theme, so set `color_set` only when the user asks for a specific color.\n"
-        "- `color_set` (colors): 10 color themes (darkBlue, darkGreen, popArt, lightGreen, beige, "
-        "white, gray, brown, monochrome, macaron). The drawing styles' own color themes "
-        "(watercolor, ukiyoe, stainedglass, blueprint, neon, sumie) are also accepted.\n"
+        "- `color_set` (colors): 9 color themes (darkBlue, darkGreen, brown, lightGreen, beige, "
+        "gray, white, macaron, monochrome). The drawing styles' own color themes "
+        "(watercolor, ukiyoe, stainedglass, blueprint, neon, sumie, popArt) are also accepted.\n"
         "The result's Download / Open in editor / View 3D links also accept `&drawingStyle=...` and `&colorSet=...` "
         "added to the URL (the links carry no color of their own, so the style's default colors are used).\n\n"
         "## Sharing the generated map\n"
@@ -381,7 +381,7 @@ async def download_map(
 async def redownload_map(
     data_key: Annotated[str, Field(description="The dataKey returned by a previous generate_* call.")],
     drawing_style: Annotated[
-        Literal["kirie", "textile", "tegaki", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie"] | None,
+        Literal["kirie", "textile", "tegaki", "watercolor", "ukiyoe", "stainedglass", "blueprint", "neon", "sumie", "popart"] | None,
         Field(description="Drawing style — see server instructions for the list. Each style has its own default color theme, "
                           "which is used unless color_set is also given. Only set when explicitly requested."),
     ] = None,

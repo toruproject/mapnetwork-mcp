@@ -10,8 +10,8 @@
 
 - 場所の名前、または複数のマーカーから地図を作れます
 - 2つの場所の間の、徒歩・車のルートを重ねて描けます
-- 9 つの描き方（切り絵調 kirie・textile・手書き調 tegaki・watercolor・ukiyoe・stainedglass・blueprint・neon・水墨画調 sumie）。それぞれに、既定の色があります
-- 10 のカラーテーマ（darkBlue、darkGreen、popArt、lightGreen、beige、white、gray、brown、monochrome、macaron）
+- 10 の描き方（切り絵調 kirie・textile・手書き調 tegaki・watercolor・ukiyoe・stainedglass・blueprint・neon・水墨画調 sumie・ポップアート調 popart）。それぞれに、既定の色があります
+- 9 のカラーテーマ（darkBlue、darkGreen、brown、lightGreen、beige、gray、white、macaron、monochrome）
 - PNG または SVG で出力し、ダウンロードフォルダーに保存します
 - 作るのに時間がかかる地図も、自動で待ちます。`generate_*` のツールが中で完成を待ち、必要なら `download_map` で後から受け取れます
 - 一度作った地図を、作り直さずに、別の描き方・カラーテーマ・形式で取り直せます
