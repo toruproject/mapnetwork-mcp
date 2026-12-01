@@ -16,7 +16,7 @@
 - 作るのに時間がかかる地図も、自動で待ちます。`generate_*` のツールが中で完成を待ち、必要なら `download_map` で後から受け取れます
 - 一度作った地図を、作り直さずに、別の描き方・カラーテーマ・形式で取り直せます
 - 作った地図を、MapNetwork の Web エディターで開いて、手で編集できます
-- 作った地図を 3D で見られます。結果に付くリンクを開くと、お使いの PC のブラウザで 3D の地図を描き、画像として表示します（携帯端末では使えません）
+- 作った地図を 3D で見られます。結果に付くリンクを開くと、お使いのブラウザで 3D の地図を描き、画像として表示します
 
 ## 使用例
 
@@ -37,7 +37,7 @@
 <tr><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-neon.png" width="290" alt="neon"><br>neon</td><td align="center"><img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-sumie.png" width="290" alt="sumie"><br>sumie</td></tr>
 </table>
 
-**View 3D のリンク** — お使いの PC のブラウザで 3D の地図を描き、画像として表示します。
+**View 3D のリンク** — お使いのブラウザで 3D の地図を描き、画像として表示します。
 
 <img src="https://raw.githubusercontent.com/toruproject/mapnetwork-mcp/main/images/KinosakiSotoyu-kirie-3d.png" width="600" alt="3D で描いた地図">
 
@@ -97,7 +97,7 @@ https://mapnetwork.app/mcp
 
 Claude で **Settings**（設定）→ **Connectors**（コネクタ）→ **Add custom connector**（カスタムコネクタを追加）を開き、上の URL を登録します。
 
-このローカルのサーバーとの大きな違いは、できた地図の画像の受け取り方です。`mapnetwork-mcp` はお使いの PC で動くので、できた画像を、ダウンロードフォルダーに直接保存できます。リモートのサーバーにはこれができません（多くの AI アシスタントは、ツールの結果の画像を、チャットの中でうまく表示・保存できません）。そのため、画像のデータの代わりに、[mapnetwork.app](https://mapnetwork.app) の3つのリンクを、文章で返します。PNG のダウンロードのリンク、地図を編集するリンク、地図を 3D で見るリンクです（3D の地図は、お使いの PC のブラウザで描かれ、数秒後に画像として表示されます。携帯端末では使えません）。リンクをブラウザで開くと、画像を見たり保存したり、地図を編集したり、3D で見たりできます。ローカルのサーバーも、PNG を保存した後に、同じ3つのリンクを返します。
+このローカルのサーバーとの大きな違いは、できた地図の画像の受け取り方です。`mapnetwork-mcp` はお使いの PC で動くので、できた画像を、ダウンロードフォルダーに直接保存できます。リモートのサーバーにはこれができません（多くの AI アシスタントは、ツールの結果の画像を、チャットの中でうまく表示・保存できません）。そのため、画像のデータの代わりに、[mapnetwork.app](https://mapnetwork.app) の3つのリンクを、文章で返します。PNG のダウンロードのリンク、地図を編集するリンク、地図を 3D で見るリンクです（3D の地図は、お使いのブラウザで描かれ、数秒後に画像として表示されます）。リンクをブラウザで開くと、画像を見たり保存したり、地図を編集したり、3D で見たりできます。ローカルのサーバーも、PNG を保存した後に、同じ3つのリンクを返します。
 
 ## ツール
 

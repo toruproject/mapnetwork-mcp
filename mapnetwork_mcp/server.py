@@ -86,8 +86,8 @@ mcp = FastMCP(
         "added to the URL (the links carry no color of their own, so the style's default colors are used).\n\n"
         "## Sharing the generated map\n"
         "Every successful result includes a Download link, an 'Open in editor' link, and a View 3D link "
-        "(a 3D rendering of the map, drawn in the user's own desktop browser and shown as an image after a few seconds — "
-        "for the user to open, not for you to fetch; not available on mobile devices) — mention them to the user.\n\n"
+        "(a 3D rendering of the map, drawn in the user's own browser and shown as an image after a few seconds — "
+        "for the user to open, not for you to fetch) — mention them to the user.\n\n"
         "## Parameter discipline\n"
         "- **place/label**: `place`, a marker's `label`, and route's `from`/`to` must each be a "
         "place name specific enough for the server to geocode it to a single, unambiguous "
@@ -165,7 +165,7 @@ def _build_success_result(image_bytes: bytes, out_path: Path, data_key: str, sta
     editor_url = status_json["editorUrl"]
     # 3D地図の画像を利用者のブラウザで作って表示するページ。古いバックエンド(view3dUrlを返さない)では、自前で組み立てる
     view3d_url = status_json.get("view3dUrl") or f"{BASE_URL}/view3d?dataKey={data_key}"
-    view3d_line = f"View 3D (a 3D rendering of this map, drawn in the user's own desktop browser and shown as an image after a few seconds; for the user to open — not for you to fetch; not available on mobile devices): {view3d_url}\n\n"
+    view3d_line = f"View 3D (a 3D rendering of this map, drawn in the user's own browser and shown as an image after a few seconds; for the user to open — not for you to fetch): {view3d_url}\n\n"
     return [
         Image(data=image_bytes, format="png"),
         (
